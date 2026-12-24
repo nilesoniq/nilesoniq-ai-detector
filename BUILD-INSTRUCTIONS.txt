@@ -1,0 +1,10 @@
+NileSoniq AI Detector source archive
+
+The source package is stored as nilesoniq-ai-detector-source.zip.base64 because GitHub's text-file upload path was used from this workflow.
+
+Cloudflare Workers Builds settings:
+Root directory: /
+Build command: base64 -d nilesoniq-ai-detector-source.zip.base64 > nilesoniq-ai-detector-source.zip && unzip -o nilesoniq-ai-detector-source.zip -d .
+Deploy command: npx wrangler deploy --config detector-worker/wrangler.jsonc
+
+This is a separate detector Worker. Do not connect this repository to the main NileSoniq website Worker. Set NILESONIQ_AI_TOKEN as a Worker secret before expecting authenticated detector health checks to pass. The container/model build and real screening still need to be completed and tested.
